@@ -26,3 +26,19 @@ Before you change a single setting, work out who you're actually up against. Sec
 4. **Targeted adversaries:** A stalker, an abusive partner, a hostile employer, a state. Different problem. This guide is still your baseline, but also read the [EFF's Surveillance Self-Defense](https://ssd.eff.org), and if the risk is serious, contact the [Access Now Digital Security Helpline](https://www.accessnow.org/help/).
  
 Then ask one more question: *what would hurt most to lose?* For most people the honest answer is the email account, the bank, the phone number and the cloud photos. Protect those first, then work outwards.
+
+## Accounts and Passwords
+ 
+Credential stuffing is the main reason accounts fall, so it's worth understanding. Picture one stolen key being tried on every lock in town. A small forum you joined in 2014 gets breached and leaks your email and password. Years later, an attacker tries that exact pair against your email, your shopping accounts and your streaming services. If you reused it anywhere, that door opens.
+ 
+The fix isn't "make passwords harder". It's making every one of them different.
+ 
+1. **Never reuse a password:** One password per account, no exceptions. If you only adopt one habit from this entire guide, make it this one.
+2. **Use a password manager:** Nobody can remember 100 unique passwords, so people reuse. Let a tool remember them. [Bitwarden](https://bitwarden.com) is open source and works across devices. [KeePassXC](https://keepassxc.org) keeps everything in a local file if you'd rather skip the cloud. Don't spend a week comparing them. The best manager is the one you'll actually open.
+3. **Length beats complexity:** NIST's [SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html) dropped forced complexity rules and routine password changes, because they pushed people toward predictable patterns like `Summer2026!`. It favours length and checking passwords against known breach lists. For sites, let the manager generate 16+ random characters. For the master password, use a passphrase of 4 to 6 random words (pick them with dice if you can). It's easy to type and hard to guess.
+4. **Protect the master password and the recovery path:** The master password never gets reused and never gets stored in the manager itself. If your manager offers an emergency recovery kit, print it and keep it somewhere physically safe. Locking yourself out of everything is the most common way this goes wrong.
+5. **Secure your email first:** Every "forgot password" link lands in your inbox, so whoever controls your email controls everything else. Give it a unique password and the strongest MFA available, and review the recovery phone number and backup address attached to it.
+6. **Treat security questions as extra passwords:** Your mother's maiden name and your first school are often findable. Make up a random answer and store it in your manager like any other password.
+7. **Check your breach exposure:** [Have I Been Pwned](https://haveibeenpwned.com) tells you which breaches included your email address. Change the password on every affected site, and anywhere you reused it. Its Pwned Passwords service uses k-anonymity, so only part of a password's hash is ever sent when a tool checks it.
+ 
+*Note: A password manager is a single point of failure, and we deal with that in the limitations section. The answer is a strong master password plus MFA on the manager itself. It is not going back to reuse.*
