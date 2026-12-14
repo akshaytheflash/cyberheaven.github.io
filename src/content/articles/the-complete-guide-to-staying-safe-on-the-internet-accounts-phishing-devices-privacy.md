@@ -46,3 +46,29 @@ _Note: A password manager is a single point of failure, and we deal with that in
 ![](/media/20261210-134602.webp)
 
 ![](/media/20261210-134632.webp)
+
+## Multi-Factor Authentication
+ 
+MFA means a stolen password alone isn't enough. But MFA is not one thing, and the differences are exactly what attackers exploit. From strongest to weakest:
+ 
+1. **Passkeys and FIDO2 security keys:** The login is cryptographically bound to the real website's domain, so a look-alike page simply can't use it. It's the only common type that resists real-time phishing proxies. For your email and your password manager, a hardware key is the best you can do. Check which services support passkeys at [passkeys.directory](https://passkeys.directory).
+2. **Authenticator app codes (TOTP):** The six-digit code that changes every 30 seconds. Far better than SMS, and fine for most people. Its weakness is that a reverse-proxy phishing page can capture your code and replay it within seconds, which maps to [T1111 (MFA Interception)](https://attack.mitre.org/techniques/T1111/).
+3. **Push approvals:** One tap to approve. Convenient, and easy to abuse. An attacker who already has your password can spam prompts until you tap "yes" just to make it stop, which is [T1621 (MFA Request Generation)](https://attack.mitre.org/techniques/T1621/). Turn on number matching where it's offered, and treat any prompt you didn't trigger as an active attack.
+4. **SMS and voice codes:** Better than nothing, and miles better than no MFA at all. But phone numbers can be hijacked through SIM swapping ([T1451](https://attack.mitre.org/techniques/T1451/)) or intercepted. Use SMS only when nothing stronger exists.
+ 
+**Rollout order:**
+ 
+1. Email accounts
+2. Password manager
+3. Bank and financial accounts
+4. Cloud storage and photo backups
+5. Social media
+6. Everything else, using [2fa.directory](https://2fa.directory) to see what each site supports
+ 
+**Don't skip recovery:** Save the backup codes in your password manager or print them. If you use hardware keys, register two and keep the spare somewhere safe. A lost authenticator with no backup codes is a miserable way to learn this lesson.
+ 
+## Phishing and Social Engineering
+ 
+Phishing sits behind a huge share of real breaches, and strictly speaking it isn't a technical attack. The technical part is usually a login page copied from the real one. The actual exploit is a person in a hurry.
+ 
+Nearly every phishing attempt pulls on one of three levers: **urgency** ("your account will be closed in 24 hours"), **authority** ("this is your bank, your boss, the tax office") or **fear** ("a suspicious login was detected"). What they all share is that you're being rushed. Rushing is the tell.
